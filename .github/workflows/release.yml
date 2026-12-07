@@ -1,0 +1,69 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    name: Verify version and changelog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check tag, workspace version and changelog
+        run: bash tools/check-version.sh "$GITHUB_REF_NAME"
+
+      - name: Extract release notes
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          bash tools/release-notes.sh "$version" > release-notes.md
+          test -s release-notes.md
+
+      - name: Source archive
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          mkdir -p dist
+          git archive --format=tar.gz \
+            --prefix="urpm-ng-${version}/" \
+            -o "dist/urpm-ng-${version}.tar.gz" HEAD
+          cp release-notes.md dist/release-notes.md
+
+      - name: Checksums
+        run: |
+          cd dist
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\0' \
+            | sort -z | xargs -0 sha256sum > SHA256SUMS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: dist/*
+
+  publish:
+    name: Publish GitHub release
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: dist
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          body_path: dist/release-notes.md
+          files: dist/*
+          generate_release_notes: false
+          fail_on_unmatched_files: true

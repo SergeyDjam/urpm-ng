@@ -1,0 +1,12 @@
+[package]
+name = "urpm-resolve"
+version.workspace = true
+edition.workspace = true
+description = "Heuristic dependency resolver for urpm-ng"
+license.workspace = true
+
+[dependencies]
+urpm-api = { path = "../urpm-api" }
+urpm-config = { path = "../urpm-config" }
+urpm-core = { path = "../urpm-core" }
+thiserror = "1"

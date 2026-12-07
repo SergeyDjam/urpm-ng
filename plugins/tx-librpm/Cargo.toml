@@ -1,0 +1,12 @@
+[package]
+name = "urpm-tx-librpm"
+version.workspace = true
+edition.workspace = true
+description = "librpm transaction backend for urpm-ng"
+license.workspace = true
+
+[dependencies]
+urpm-api = { path = "../../urpm-api" }
+
+[build-dependencies]
+cc = "1"

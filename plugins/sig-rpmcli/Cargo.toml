@@ -1,0 +1,13 @@
+[package]
+name = "urpm-sig-rpmcli"
+version.workspace = true
+edition.workspace = true
+description = "Package signature verification through the rpm CLI"
+license.workspace = true
+
+[lib]
+name = "urpm_sig_rpmcli"
+path = "src/lib.rs"
+
+[dependencies]
+urpm-api = { path = "../../urpm-api" }

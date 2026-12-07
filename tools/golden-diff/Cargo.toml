@@ -1,0 +1,15 @@
+[package]
+name = "urpm-golden"
+version.workspace = true
+edition.workspace = true
+description = "Differential harness for urpm-ng against the reference tools"
+license.workspace = true
+
+[[bin]]
+name = "urpm-golden"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+similar = "2"

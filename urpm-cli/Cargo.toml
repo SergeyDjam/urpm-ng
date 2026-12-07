@@ -1,0 +1,42 @@
+[package]
+name = "urpm-cli"
+version.workspace = true
+edition.workspace = true
+description = "Command-line frontend for urpm-ng"
+license.workspace = true
+
+[[bin]]
+name = "urpm-ng"
+path = "src/main.rs"
+
+[dependencies]
+urpm-api = { path = "../urpm-api" }
+urpm-core = { path = "../urpm-core" }
+urpm-catalog = { path = "../urpm-catalog" }
+urpm-config = { path = "../urpm-config" }
+urpm-hdlist = { path = "../urpm-hdlist" }
+urpm-db-bdb = { path = "../plugins/db-bdb" }
+urpm-db-rpmcli = { path = "../plugins/db-rpmcli" }
+urpm-lock-flock = { path = "../plugins/lock-flock" }
+urpm-resolve = { path = "../urpm-resolve" }
+urpm-rpm-header = { path = "../urpm-rpm-header" }
+urpm-sig-rpmcli = { path = "../plugins/sig-rpmcli" }
+urpm-tx-librpm = { path = "../plugins/tx-librpm" }
+urpm-tx-rpmcli = { path = "../plugins/tx-rpmcli" }
+urpm-download = { path = "../urpm-download" }
+urpm-dl-curl = { path = "../plugins/dl-curl" }
+urpm-dl-file = { path = "../plugins/dl-file" }
+urpm-media = { path = "../urpm-media" }
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+fancy-regex = "0.14"
+env_logger = "0.11"
+log = "0.4"
+
+[features]
+integration = []
+
+[[test]]
+name = "compare_urpmq"
+path = "tests/compare_urpmq.rs"
+required-features = ["integration"]

@@ -1,0 +1,30 @@
+[workspace]
+members = [
+    "urpm-api",
+    "urpm-catalog",
+    "urpm-config",
+    "urpm-core",
+    "urpm-download",
+    "urpm-hdlist",
+    "urpm-media",
+    "urpm-plugins",
+    "urpm-resolve",
+    "urpm-rpm-header",
+    "urpm-cli",
+    "plugins/db-bdb",
+    "plugins/db-rpmcli",
+    "plugins/dl-curl",
+    "plugins/dl-file",
+    "plugins/sig-rpmcli",
+    "plugins/lock-flock",
+    "plugins/tx-librpm",
+    "plugins/tx-rpmcli",
+    "tools/golden-diff",
+]
+
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"

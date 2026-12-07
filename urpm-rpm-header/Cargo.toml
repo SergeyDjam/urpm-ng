@@ -1,0 +1,9 @@
+[package]
+name = "urpm-rpm-header"
+version.workspace = true
+edition.workspace = true
+description = "Safe RPM header parser for rpm3-rpm6 and rpm5"
+license.workspace = true
+
+[dependencies]
+anyhow = "1"

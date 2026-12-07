@@ -1,0 +1,13 @@
+[package]
+name = "urpm-catalog"
+version.workspace = true
+edition.workspace = true
+description = "Package catalog assembled from synthesis metadata and RPMDB"
+license.workspace = true
+
+[dependencies]
+urpm-api = { path = "../urpm-api" }
+urpm-config = { path = "../urpm-config" }
+urpm-hdlist = { path = "../urpm-hdlist" }
+urpm-media = { path = "../urpm-media" }
+thiserror = "1"

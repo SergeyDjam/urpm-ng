@@ -1,0 +1,12 @@
+[package]
+name = "urpm-config"
+version.workspace = true
+edition.workspace = true
+description = "urpmi configuration and policy lists for urpm-ng"
+license.workspace = true
+
+[dependencies]
+urpm-api = { path = "../urpm-api" }
+regex = "1"
+fancy-regex = "0.14"
+thiserror = "1"

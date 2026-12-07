@@ -1,0 +1,13 @@
+[package]
+name = "urpm-hdlist"
+version.workspace = true
+edition.workspace = true
+description = "Synthesis and Packdrakeng hdlist support for urpm-ng"
+license.workspace = true
+
+[dependencies]
+urpm-api = { path = "../urpm-api" }
+urpm-rpm-header = { path = "../urpm-rpm-header" }
+anyhow = "1"
+flate2 = "1"
+liblzma = { version = "0.4", default-features = false, features = ["static"] }

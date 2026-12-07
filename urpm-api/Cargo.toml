@@ -1,0 +1,10 @@
+[package]
+name = "urpm-api"
+version.workspace = true
+edition.workspace = true
+description = "Порты и общие типы urpm-ng"
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "1"

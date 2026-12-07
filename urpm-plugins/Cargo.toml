@@ -1,0 +1,17 @@
+[package]
+name = "urpm-plugins"
+version.workspace = true
+edition.workspace = true
+description = "Plugin manifests, discovery, and deterministic port registry"
+license.workspace = true
+
+[dependencies]
+urpm-api = { path = "../urpm-api" }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+thiserror = "1"
+urpm-db-rpmcli = { path = "../plugins/db-rpmcli", optional = true }
+
+[features]
+default = []
+db-rpmcli = ["dep:urpm-db-rpmcli"]

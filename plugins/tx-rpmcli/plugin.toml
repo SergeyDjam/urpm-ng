@@ -1,0 +1,12 @@
+[plugin]
+name = "tx-rpmcli"
+version = "0.1.0"
+api = "1"
+kind = "installer"
+priority = 10
+
+[capabilities]
+installer = ["rpm-cli"]
+
+[requires]
+features = []

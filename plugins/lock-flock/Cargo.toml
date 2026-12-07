@@ -1,0 +1,9 @@
+[package]
+name = "urpm-lock-flock"
+version.workspace = true
+edition.workspace = true
+description = "Advisory flock for the urpmi RPM database lock file"
+license.workspace = true
+
+[dependencies]
+libc = "0.2"

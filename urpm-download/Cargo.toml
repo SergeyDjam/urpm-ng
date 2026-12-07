@@ -1,0 +1,14 @@
+[package]
+name = "urpm-download"
+version.workspace = true
+edition.workspace = true
+description = "Download policy: retries, resume, checksums, atomic writes"
+license.workspace = true
+
+[dependencies]
+urpm-api = { path = "../urpm-api" }
+digest = "0.10"
+md-5 = "0.10"
+sha1 = "0.10"
+sha2 = "0.10"
+thiserror = "1"

@@ -1,0 +1,13 @@
+[package]
+name = "urpm-db-rpmcli"
+version.workspace = true
+edition.workspace = true
+description = "Read-only RPMDB adapter based on the rpm CLI"
+license.workspace = true
+
+[lib]
+name = "urpm_db_rpmcli"
+path = "src/lib.rs"
+
+[dependencies]
+urpm-api = { path = "../../urpm-api" }

@@ -1,0 +1,12 @@
+[plugin]
+name = "dl-curl"
+version = "0.1.0"
+api = "1"
+kind = "download"
+priority = 100
+
+[capabilities]
+download = ["http", "https", "range", "proxy", "tls"]
+
+[requires]
+features = []

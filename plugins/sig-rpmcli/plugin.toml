@@ -1,0 +1,12 @@
+[plugin]
+name = "sig-rpmcli"
+version = "0.1.0"
+api = "1"
+kind = "signature"
+priority = 10
+
+[capabilities]
+signature = ["rpm-cli"]
+
+[requires]
+features = []
